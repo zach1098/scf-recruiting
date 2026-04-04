@@ -30,17 +30,17 @@ export default function Nav() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0A0A0F]/95 backdrop-blur-xl border-b border-white/10 py-3"
+          ? "glass-nav bg-white/85 border-b border-primary/10 py-3 shadow-[0_4px_24px_rgba(13,37,62,0.08)]"
           : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="group flex flex-col leading-none">
-          <span className="text-2xl font-[family-name:var(--font-bebas)] tracking-widest text-white group-hover:text-[#FF6B00] transition-colors duration-200">
-            STEEL CITY FINANCIAL
+          <span className="text-2xl font-headline font-bold tracking-tight text-primary group-hover:text-secondary transition-colors duration-200">
+            Steel City Financial
           </span>
-          <span className="text-xs font-[family-name:var(--font-barlow)] tracking-[0.3em] text-[#FF6B00] uppercase">
+          <span className="text-xs font-body tracking-[0.2em] text-secondary uppercase font-medium">
             Join the Team
           </span>
         </Link>
@@ -51,23 +51,18 @@ export default function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              className={`font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase transition-colors duration-200 relative group ${
+              className={`nav-link font-body text-sm font-medium tracking-wide transition-colors duration-200 ${
                 pathname === link.href
-                  ? "text-[#FF6B00]"
-                  : "text-white/80 hover:text-white"
+                  ? "text-secondary nav-link-active"
+                  : "text-on-surface/70 hover:text-primary"
               }`}
             >
               {link.label}
-              <span
-                className={`absolute -bottom-1 left-0 h-0.5 bg-[#FF6B00] transition-all duration-300 ${
-                  pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
-                }`}
-              />
             </Link>
           ))}
           <Link
             href="/apply"
-            className="btn-primary bg-[#FF6B00] text-white font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-6 py-2.5 rounded-full hover:bg-[#FF8C33] transition-colors duration-200 glow-orange"
+            className="btn-shine bg-secondary text-white font-body text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-primary transition-colors duration-200 shadow-[0_4px_20px_rgba(0,95,175,0.3)]"
           >
             Apply Now
           </Link>
@@ -80,17 +75,17 @@ export default function Nav() {
           aria-label="Toggle menu"
         >
           <span
-            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${
               menuOpen ? "rotate-45 translate-y-2" : ""
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${
               menuOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-primary transition-all duration-300 ${
               menuOpen ? "-rotate-45 -translate-y-2" : ""
             }`}
           />
@@ -103,13 +98,13 @@ export default function Nav() {
           menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-[#0A0A0F]/98 backdrop-blur-xl border-t border-white/10 px-4 py-6 flex flex-col gap-4">
+        <div className="glass-nav bg-white/95 border-t border-primary/10 px-4 py-6 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`font-[family-name:var(--font-oswald)] text-lg tracking-widest uppercase py-2 border-b border-white/10 ${
-                pathname === link.href ? "text-[#FF6B00]" : "text-white/80"
+              className={`font-body text-lg font-medium py-2 border-b border-primary/10 ${
+                pathname === link.href ? "text-secondary" : "text-on-surface/70"
               }`}
             >
               {link.label}
@@ -117,7 +112,7 @@ export default function Nav() {
           ))}
           <Link
             href="/apply"
-            className="btn-primary mt-2 bg-[#FF6B00] text-white font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-6 py-3 rounded-full text-center"
+            className="btn-shine mt-2 bg-secondary text-white font-body text-sm font-semibold px-6 py-3 rounded-full text-center"
           >
             Apply Now
           </Link>

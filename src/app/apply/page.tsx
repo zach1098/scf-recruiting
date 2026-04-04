@@ -2,9 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 
-// Confetti component
 function Confetti() {
-  const colors = ["#FF6B00", "#FFD700", "#00D4FF", "#39FF14", "#FF3366", "#FF6B00"];
+  const colors = ["#0d253e", "#005faf", "#67a8ff", "#d4e3ff", "#253b55", "#005faf"];
   const pieces = Array.from({ length: 60 }, (_, i) => i);
 
   return (
@@ -134,82 +133,80 @@ export default function Apply() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-12 overflow-hidden">
-        <div className="absolute inset-0 bg-[#0A0A0F]">
-          <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-[#FF6B00]/10 blur-[100px]" />
-          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-[#FFD700]/8 blur-[80px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface-container to-background">
+          <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-secondary/[0.08] blur-[100px]" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-secondary-container/10 blur-[80px]" />
         </div>
 
         <div
           ref={heroRef}
           className={`relative max-w-3xl mx-auto px-4 sm:px-6 text-center transition-all duration-700 ${heroInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
         >
-          <span className="text-[#FF6B00] font-[family-name:var(--font-oswald)] tracking-widest uppercase text-sm">
+          <span className="text-secondary font-body text-sm font-semibold tracking-widest uppercase">
             The First Step
           </span>
-          <h1 className="font-[family-name:var(--font-bebas)] text-6xl sm:text-8xl tracking-wider text-white mt-2 leading-none">
-            START YOUR
-            <span className="block gradient-text-orange">APPLICATION</span>
+          <h1 className="font-headline text-5xl sm:text-7xl font-extrabold tracking-tight text-primary mt-2 leading-[0.95]">
+            Start Your
+            <span className="block text-secondary">Application</span>
           </h1>
-          <p className="text-white/60 text-lg max-w-xl mx-auto mt-4 font-[family-name:var(--font-barlow)] leading-relaxed">
+          <p className="text-on-surface/60 text-lg max-w-xl mx-auto mt-4 font-body leading-relaxed">
             Takes about 3 minutes. No commitment, no fee, no pressure. Just tell us about yourself and we&apos;ll
             reach out.
           </p>
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Form */}
-      <section className="py-12 bg-[#050508] relative">
+      <section className="py-12 bg-background relative">
         <div ref={formRef} className={`max-w-2xl mx-auto px-4 sm:px-6 transition-all duration-700 ${formInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
           {submitted ? (
-            /* Success State */
-            <div className="glass-card rounded-3xl border border-[#39FF14]/30 p-10 sm:p-14 text-center">
+            <div className="bg-white rounded-3xl border border-secondary/20 p-10 sm:p-14 text-center shadow-[0_4px_24px_rgba(13,37,62,0.08)]">
               <div className="text-7xl mb-6">🎉</div>
-              <h2 className="font-[family-name:var(--font-bebas)] text-5xl tracking-wider text-[#39FF14] mb-4">
-                APPLICATION RECEIVED!
+              <h2 className="font-headline text-4xl font-extrabold tracking-tight text-secondary mb-4">
+                Application Received!
               </h2>
-              <p className="text-white/70 text-lg font-[family-name:var(--font-barlow)] leading-relaxed mb-6">
+              <p className="text-on-surface/70 text-lg font-body leading-relaxed mb-6">
                 Welcome to the team (almost)! We received your application and our recruiting team will reach out
                 within 1-2 business days. Check your email for a confirmation.
               </p>
-              <p className="text-white/40 text-sm font-[family-name:var(--font-barlow)] mb-8">
+              <p className="text-on-surface/40 text-sm font-body mb-8">
                 While you wait, explore what makes SCF tick.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                   href="/why-scf"
-                  className="btn-primary bg-[#FF6B00] text-white font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-8 py-3 rounded-full hover:bg-[#FF8C33] transition-all duration-300"
+                  className="btn-shine bg-secondary text-white font-body text-sm font-semibold tracking-wide px-8 py-3 rounded-full hover:bg-primary transition-all duration-300"
                 >
-                  Why SCF →
+                  Why SCF &rarr;
                 </a>
                 <a
                   href="/stories"
-                  className="text-white/60 hover:text-white text-sm font-[family-name:var(--font-oswald)] tracking-widest uppercase transition-colors duration-200"
+                  className="text-on-surface/60 hover:text-secondary text-sm font-body font-medium tracking-wide transition-colors duration-200"
                 >
-                  Read Agent Stories →
+                  Read Agent Stories &rarr;
                 </a>
               </div>
             </div>
           ) : (
-            /* Application Form */
             <form
               onSubmit={handleSubmit}
-              className="glass-card rounded-3xl border border-white/10 p-8 sm:p-12 space-y-6"
+              className="bg-white rounded-3xl border border-primary/5 p-8 sm:p-12 space-y-6 shadow-[0_4px_24px_rgba(13,37,62,0.08)]"
             >
-              <h2 className="font-[family-name:var(--font-bebas)] text-3xl tracking-wider text-white mb-2">
+              <h2 className="font-headline text-2xl font-bold tracking-tight text-primary mb-2">
                 Tell Us About Yourself
               </h2>
 
               {error && (
-                <div className="bg-red-500/20 border border-red-500/40 rounded-xl p-4 text-red-400 text-sm font-[family-name:var(--font-barlow)]">
+                <div className="bg-error/10 border border-error/30 rounded-xl p-4 text-error text-sm font-body">
                   {error}
                 </div>
               )}
 
-              {/* Grid fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Full Name */}
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Full Name *
                   </label>
                   <input
@@ -219,13 +216,12 @@ export default function Apply() {
                     value={formData.fullName}
                     onChange={handleChange}
                     placeholder="Jane Smith"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] placeholder-white/30 focus:outline-none focus:border-[#FF6B00]/60 focus:bg-white/8 transition-all duration-200"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body placeholder-on-surface/30 focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200"
                   />
                 </div>
 
-                {/* Email */}
                 <div>
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Email *
                   </label>
                   <input
@@ -235,13 +231,12 @@ export default function Apply() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="jane@example.com"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] placeholder-white/30 focus:outline-none focus:border-[#FF6B00]/60 focus:bg-white/8 transition-all duration-200"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body placeholder-on-surface/30 focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200"
                   />
                 </div>
 
-                {/* Phone */}
                 <div>
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Phone *
                   </label>
                   <input
@@ -251,13 +246,12 @@ export default function Apply() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="(555) 000-0000"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] placeholder-white/30 focus:outline-none focus:border-[#FF6B00]/60 focus:bg-white/8 transition-all duration-200"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body placeholder-on-surface/30 focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200"
                   />
                 </div>
 
-                {/* State */}
                 <div>
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     State *
                   </label>
                   <select
@@ -265,7 +259,7 @@ export default function Apply() {
                     required
                     value={formData.state}
                     onChange={handleChange}
-                    className="w-full bg-[#12121A] border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] focus:outline-none focus:border-[#FF6B00]/60 transition-all duration-200 appearance-none"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200 appearance-none"
                   >
                     <option value="" disabled>Select your state...</option>
                     {states.map((s) => (
@@ -274,9 +268,8 @@ export default function Apply() {
                   </select>
                 </div>
 
-                {/* Licensed */}
                 <div>
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Are You Licensed? *
                   </label>
                   <select
@@ -284,27 +277,26 @@ export default function Apply() {
                     required
                     value={formData.licensed}
                     onChange={handleChange}
-                    className="w-full bg-[#12121A] border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] focus:outline-none focus:border-[#FF6B00]/60 transition-all duration-200 appearance-none"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200 appearance-none"
                   >
                     <option value="" disabled>Choose one...</option>
-                    <option value="Yes">Yes — I have my L&H license</option>
+                    <option value="Yes">Yes — I have my L&amp;H license</option>
                     <option value="Working on it">Working on it</option>
                     <option value="No">No — but I want to get licensed</option>
                   </select>
                 </div>
 
-                {/* Experience */}
                 <div>
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Years of Insurance Experience
                   </label>
                   <select
                     name="experience"
                     value={formData.experience}
                     onChange={handleChange}
-                    className="w-full bg-[#12121A] border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] focus:outline-none focus:border-[#FF6B00]/60 transition-all duration-200 appearance-none"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200 appearance-none"
                   >
-                    <option value="">No experience (that's okay!)</option>
+                    <option value="">No experience (that&apos;s okay!)</option>
                     <option value="Less than 1 year">Less than 1 year</option>
                     <option value="1-3 years">1-3 years</option>
                     <option value="3-5 years">3-5 years</option>
@@ -313,16 +305,15 @@ export default function Apply() {
                   </select>
                 </div>
 
-                {/* How did you hear */}
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     How Did You Hear About Us?
                   </label>
                   <select
                     name="hearAbout"
                     value={formData.hearAbout}
                     onChange={handleChange}
-                    className="w-full bg-[#12121A] border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] focus:outline-none focus:border-[#FF6B00]/60 transition-all duration-200 appearance-none"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200 appearance-none"
                   >
                     <option value="">Select one...</option>
                     {hearAboutOptions.map((o) => (
@@ -331,9 +322,8 @@ export default function Apply() {
                   </select>
                 </div>
 
-                {/* Message */}
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase text-white/60 mb-2">
+                  <label className="block text-xs font-body font-semibold tracking-widest uppercase text-on-surface/60 mb-2">
                     Anything Else You&apos;d Like Us to Know?
                   </label>
                   <textarea
@@ -342,7 +332,7 @@ export default function Apply() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your goals, background, or any questions you have..."
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white font-[family-name:var(--font-barlow)] placeholder-white/30 focus:outline-none focus:border-[#FF6B00]/60 focus:bg-white/8 transition-all duration-200 resize-none"
+                    className="w-full bg-surface-container/50 border border-primary/10 rounded-xl px-4 py-3 text-on-surface font-body placeholder-on-surface/30 focus:outline-none focus:border-secondary/60 focus:bg-white transition-all duration-200 resize-none"
                   />
                 </div>
               </div>
@@ -350,19 +340,19 @@ export default function Apply() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full bg-[#FF6B00] text-white font-[family-name:var(--font-bebas)] text-2xl tracking-widest py-5 rounded-full hover:bg-[#FF8C33] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 glow-orange"
+                className="btn-shine w-full bg-secondary text-white font-headline text-xl font-bold tracking-tight py-5 rounded-full hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-[0_4px_20px_rgba(0,95,175,0.3)]"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-3">
                     <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                    SENDING...
+                    Sending...
                   </span>
                 ) : (
-                  "SUBMIT APPLICATION →"
+                  "Submit Application"
                 )}
               </button>
 
-              <p className="text-white/30 text-xs text-center font-[family-name:var(--font-barlow)]">
+              <p className="text-on-surface/30 text-xs text-center font-body">
                 By submitting, you agree to be contacted by Steel City Financial. We never spam — pinky promise.
               </p>
             </form>

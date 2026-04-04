@@ -34,7 +34,6 @@ const steps = [
       "Courses are available 100% online and self-paced",
       "Budget: $100-$200 for courses + exam fee",
     ],
-    color: "#FF6B00",
     duration: "2-4 weeks",
     icon: "📚",
   },
@@ -49,7 +48,6 @@ const steps = [
       "Most exams are 2-3 hours, computer-based at a testing center",
       "You'll receive your results immediately after finishing",
     ],
-    color: "#FFD700",
     duration: "1-2 days",
     icon: "🎯",
   },
@@ -64,7 +62,6 @@ const steps = [
       "Complete these BEFORE your carrier appointments",
       "SCF provides a checklist of exactly what you need",
     ],
-    color: "#00D4FF",
     duration: "1-2 weeks",
     icon: "🏅",
   },
@@ -79,7 +76,6 @@ const steps = [
       "Background checks are standard and typically quick",
       "Appointments usually take 1-2 weeks to process",
     ],
-    color: "#39FF14",
     duration: "1-2 weeks",
     icon: "🤝",
   },
@@ -87,14 +83,13 @@ const steps = [
     number: "05",
     title: "Start Selling with SCF Support",
     subtitle: "The Best Part",
-    desc: "You're live. Leads start flowing from day one. Your mentor walks your first calls with you. The Vault CRM tracks everything. Our training library covers every sales scenario you'll hit. You are not alone — and you will succeed. Most SCF agents close their first policy within 30-60 days of getting started.",
+    desc: "You're live. Leads start flowing from day one. Your mentor walks your first calls with you. The Vault CRM tracks everything. Our training library covers every sales scenario you'll hit. You are not alone — and you will succeed. Your first week on the phone, you get a sale. That's the SCF standard.",
     tips: [
       "Inbound leads are assigned the moment you're appointed",
       "Your mentor does live call reviews with you",
       "Weekly team training calls keep you sharp",
-      "Our average agent closes their first policy in under 45 days",
+      "Your first week on the phone, you get a sale",
     ],
-    color: "#FF6B00",
     duration: "You're earning!",
     icon: "🚀",
   },
@@ -109,48 +104,49 @@ export default function BecomeAnAgent() {
     <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[#0A0A0F]">
-          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-[#00D4FF]/10 blur-[100px]" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-[#FF6B00]/8 blur-[80px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface-container to-background">
+          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-secondary/[0.08] blur-[100px]" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-secondary-container/10 blur-[80px]" />
         </div>
 
         <div
           ref={heroRef}
           className={`relative max-w-5xl mx-auto px-4 sm:px-6 text-center transition-all duration-700 ${heroInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
         >
-          <span className="text-[#00D4FF] font-[family-name:var(--font-oswald)] tracking-widest uppercase text-sm">
+          <span className="text-secondary font-body text-sm font-semibold tracking-widest uppercase">
             Your Roadmap
           </span>
-          <h1 className="font-[family-name:var(--font-bebas)] text-6xl sm:text-8xl md:text-9xl tracking-wider text-white mt-2 leading-none">
-            FROM ZERO TO
-            <span className="block gradient-text-electric">SELLING AGENT</span>
+          <h1 className="font-headline text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-primary mt-2 leading-[0.95]">
+            From Zero to
+            <span className="block text-secondary">Selling Agent</span>
           </h1>
-          <p className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto mt-6 font-[family-name:var(--font-barlow)] leading-relaxed">
+          <p className="text-on-surface/60 text-lg sm:text-xl max-w-2xl mx-auto mt-6 font-body leading-relaxed">
             No experience needed. Most people complete this entire process in 4-6 weeks. We&apos;ll guide you through every single step.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
             <Link
               href="/apply"
-              className="btn-primary bg-[#FF6B00] text-white font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-8 py-3 rounded-full hover:bg-[#FF8C33] transition-all duration-300 glow-orange"
+              className="btn-shine bg-secondary text-white font-body text-sm font-semibold tracking-wide px-8 py-3 rounded-full hover:bg-primary transition-all duration-300"
             >
               Already Licensed? Apply Now
             </Link>
             <a
               href="#step-1"
-              className="text-white/60 hover:text-white text-sm font-[family-name:var(--font-oswald)] tracking-widest uppercase transition-colors duration-200"
+              className="text-on-surface/60 hover:text-secondary text-sm font-body font-medium tracking-wide transition-colors duration-200"
             >
-              Need Your License? Start Here →
+              Need Your License? Start Here &rarr;
             </a>
           </div>
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Timeline */}
-      <section id="step-1" className="py-20 bg-[#050508] relative">
+      <section id="step-1" className="py-20 bg-background relative">
         <div ref={timelineRef} className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="relative">
-            {/* Vertical line */}
             <div className="absolute left-6 sm:left-10 top-0 bottom-0 w-0.5 timeline-line hidden sm:block" />
 
             <div className="space-y-8">
@@ -166,28 +162,16 @@ export default function BecomeAnAgent() {
                   <div className="sm:pl-24">
                     {/* Step number bubble */}
                     <div
-                      className="absolute left-0 sm:left-0 top-6 w-12 h-12 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-[family-name:var(--font-bebas)] text-2xl sm:text-3xl tracking-wider z-10 hidden sm:flex"
-                      style={{
-                        background: `radial-gradient(circle, ${step.color}30, ${step.color}10)`,
-                        border: `2px solid ${step.color}`,
-                        color: step.color,
-                        boxShadow: `0 0 20px ${step.color}40`,
-                      }}
+                      className="absolute left-0 sm:left-0 top-6 w-12 h-12 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-headline text-2xl sm:text-3xl font-bold tracking-tight z-10 hidden sm:flex bg-surface-container border-2 border-secondary text-secondary shadow-[0_0_20px_rgba(0,95,175,0.15)]"
                     >
                       {step.number}
                     </div>
 
                     {/* Card */}
-                    <div
-                      className="glass-card card-hover rounded-3xl border p-6 sm:p-8"
-                      style={{ borderColor: `${step.color}30` }}
-                    >
+                    <div className="bg-white hover-card rounded-3xl border border-primary/5 p-6 sm:p-8 shadow-[0_4px_24px_rgba(13,37,62,0.06)]">
                       {/* Mobile step number */}
                       <div className="flex items-center gap-3 mb-4 sm:hidden">
-                        <span
-                          className="text-4xl font-[family-name:var(--font-bebas)] tracking-wider"
-                          style={{ color: step.color }}
-                        >
+                        <span className="text-4xl font-headline font-bold tracking-tight text-secondary">
                           {step.number}
                         </span>
                         <div className="text-3xl">{step.icon}</div>
@@ -197,44 +181,30 @@ export default function BecomeAnAgent() {
                         <div className="hidden sm:block text-3xl mt-1">{step.icon}</div>
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center gap-3 mb-2">
-                            <h2
-                              className="font-[family-name:var(--font-bebas)] text-3xl tracking-wider"
-                              style={{ color: step.color }}
-                            >
+                            <h2 className="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-primary">
                               {step.title}
                             </h2>
-                            <span
-                              className="text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase px-3 py-1 rounded-full"
-                              style={{ background: `${step.color}20`, color: step.color }}
-                            >
+                            <span className="text-xs font-body font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-surface-container text-secondary">
                               ⏱ {step.duration}
                             </span>
                           </div>
-                          <p className="text-white font-[family-name:var(--font-oswald)] tracking-wide text-sm uppercase mb-3">
+                          <p className="text-on-surface/70 font-body font-medium text-sm uppercase tracking-wide mb-3">
                             {step.subtitle}
                           </p>
-                          <p className="text-white/70 font-[family-name:var(--font-barlow)] leading-relaxed mb-6">
+                          <p className="text-on-surface/70 font-body leading-relaxed mb-6">
                             {step.desc}
                           </p>
-                          <div
-                            className="rounded-xl p-4"
-                            style={{ background: `${step.color}10`, border: `1px solid ${step.color}20` }}
-                          >
-                            <p
-                              className="text-xs font-[family-name:var(--font-oswald)] tracking-widest uppercase mb-3"
-                              style={{ color: step.color }}
-                            >
+                          <div className="rounded-xl p-4 bg-surface-container/60 border border-secondary/10">
+                            <p className="text-xs font-body font-semibold tracking-widest uppercase mb-3 text-secondary">
                               Pro Tips
                             </p>
                             <ul className="space-y-2">
                               {step.tips.map((tip) => (
                                 <li
                                   key={tip}
-                                  className="flex items-start gap-2 text-sm text-white/70 font-[family-name:var(--font-barlow)]"
+                                  className="flex items-start gap-2 text-sm text-on-surface/70 font-body"
                                 >
-                                  <span style={{ color: step.color }} className="mt-0.5 flex-shrink-0">
-                                    ✓
-                                  </span>
+                                  <span className="text-secondary mt-0.5 flex-shrink-0">✓</span>
                                   {tip}
                                 </li>
                               ))}
@@ -252,11 +222,11 @@ export default function BecomeAnAgent() {
       </section>
 
       {/* FAQ Quick answers */}
-      <section className="py-20 bg-[#0A0A0F] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[#FFD700]/5 blur-[80px]" />
+      <section className="py-20 bg-surface-container/40 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-secondary/5 blur-[80px]" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="font-[family-name:var(--font-bebas)] text-4xl sm:text-5xl tracking-wider text-white text-center mb-12">
-            QUICK ANSWERS
+          <h2 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-primary text-center mb-12">
+            Quick Answers
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
@@ -279,10 +249,10 @@ export default function BecomeAnAgent() {
             ].map((item) => (
               <div
                 key={item.q}
-                className="glass-card rounded-2xl p-6 border border-white/10"
+                className="bg-white rounded-2xl p-6 border border-primary/5 shadow-[0_4px_24px_rgba(13,37,62,0.06)]"
               >
-                <h3 className="font-[family-name:var(--font-oswald)] tracking-wide text-white mb-2">{item.q}</h3>
-                <p className="text-white/60 text-sm font-[family-name:var(--font-barlow)] leading-relaxed">{item.a}</p>
+                <h3 className="font-headline font-bold tracking-tight text-primary mb-2">{item.q}</h3>
+                <p className="text-on-surface/60 text-sm font-body leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
@@ -290,50 +260,50 @@ export default function BecomeAnAgent() {
       </section>
 
       {/* Dual CTA */}
-      <section ref={ctaRef} className="py-24 bg-[#050508] relative overflow-hidden">
+      <section ref={ctaRef} className="py-24 bg-gradient-to-br from-primary to-primary-container relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-[#FF6B00]/8 blur-[120px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-secondary/15 blur-[120px]" />
         </div>
         <div
           className={`relative max-w-4xl mx-auto px-4 sm:px-6 transition-all duration-700 ${ctaInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
         >
-          <h2 className="font-[family-name:var(--font-bebas)] text-5xl sm:text-7xl tracking-wider text-white text-center mb-4">
-            READY TO MOVE?
+          <h2 className="font-headline text-4xl sm:text-6xl font-extrabold tracking-tight text-white text-center mb-4">
+            Ready to Move?
           </h2>
-          <p className="text-white/60 text-lg font-[family-name:var(--font-barlow)] text-center mb-12 leading-relaxed">
+          <p className="text-white/60 text-lg font-body text-center mb-12 leading-relaxed">
             Choose your path. Either way, we&apos;ve got you.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="glass-card rounded-3xl p-8 border border-[#FF6B00]/30 flex flex-col gap-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 flex flex-col gap-4">
               <div className="text-4xl">⚡</div>
-              <h3 className="font-[family-name:var(--font-bebas)] text-3xl tracking-wider text-[#FF6B00]">
+              <h3 className="font-headline text-2xl font-bold tracking-tight text-white">
                 Already Licensed
               </h3>
-              <p className="text-white/60 text-sm font-[family-name:var(--font-barlow)] leading-relaxed flex-1">
+              <p className="text-white/60 text-sm font-body leading-relaxed flex-1">
                 Skip the line. If you have your Life & Health license, you can apply right now and be selling with SCF
                 in as little as 2 weeks.
               </p>
               <Link
                 href="/apply"
-                className="btn-primary bg-[#FF6B00] text-white font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-6 py-3 rounded-full text-center hover:bg-[#FF8C33] transition-all duration-300 glow-orange"
+                className="btn-shine bg-white text-primary font-body text-sm font-semibold tracking-wide px-6 py-3 rounded-full text-center hover:bg-surface-container transition-all duration-300"
               >
-                Skip to Apply →
+                Skip to Apply &rarr;
               </Link>
             </div>
-            <div className="glass-card rounded-3xl p-8 border border-[#00D4FF]/30 flex flex-col gap-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 flex flex-col gap-4">
               <div className="text-4xl">🎓</div>
-              <h3 className="font-[family-name:var(--font-bebas)] text-3xl tracking-wider text-[#00D4FF]">
+              <h3 className="font-headline text-2xl font-bold tracking-tight text-white">
                 Need to Get Licensed
               </h3>
-              <p className="text-white/60 text-sm font-[family-name:var(--font-barlow)] leading-relaxed flex-1">
+              <p className="text-white/60 text-sm font-body leading-relaxed flex-1">
                 No license yet? No problem. Apply now and let us know where you are in the process. We&apos;ll guide you
                 through every step.
               </p>
               <Link
                 href="/apply"
-                className="btn-primary bg-[#00D4FF] text-[#050508] font-[family-name:var(--font-oswald)] text-sm tracking-widest uppercase px-6 py-3 rounded-full text-center hover:bg-[#33DDFF] transition-all duration-300 glow-electric"
+                className="btn-shine bg-secondary-container text-primary font-body text-sm font-semibold tracking-wide px-6 py-3 rounded-full text-center hover:bg-white transition-all duration-300"
               >
-                We&apos;ll Guide You →
+                We&apos;ll Guide You &rarr;
               </Link>
             </div>
           </div>

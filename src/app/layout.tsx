@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Oswald, Barlow } from "next/font/google";
+import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const bebas = Bebas_Neue({
-  weight: "400",
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-bebas",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const oswald = Oswald({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -48,8 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bebas.variable} ${oswald.variable} ${barlow.variable}`}>
-      <body>
+    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+      <body className="font-body">
         <Nav />
         <main>{children}</main>
         <Footer />
